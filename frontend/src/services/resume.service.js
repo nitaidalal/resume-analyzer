@@ -1,0 +1,15 @@
+import axiosInstance from "../api/axios";
+
+export const analyzeResume = async (file) => {
+  const formData = new FormData();
+
+  formData.append("resume", file);
+
+  const response = await axiosInstance.post("/resume/analyze", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+
+  return response.data;
+};
