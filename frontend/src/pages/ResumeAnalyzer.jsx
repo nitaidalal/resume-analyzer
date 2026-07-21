@@ -32,10 +32,10 @@ const ResumeAnalyzer = () => {
   return (
     <div className="min-h-screen bg-slate-100 py-10">
       <div className="mx-auto max-w-5xl px-5">
-        <h1 className="text-5xl font-bold text-center">InterviewAce AI</h1>
+        <h1 className="text-5xl font-bold text-center">ResumeLens AI</h1>
 
         <p className="text-center mt-3 text-slate-600">
-          AI Powered Resume Analyzer
+          Analyze your resume through the eyes of an AI recruiter.
         </p>
 
         <div className="mt-10">
