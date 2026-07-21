@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import ResumeUpload from "../components/resume/ResumeUpload";
 import ResumeAnalysis from "../components/resume/ResumeAnalysis";
+import InvalidDocument from "../components/resume/InvalidDocument";
 
 import Loader from "../components/ui/Loader";
 
@@ -43,9 +44,13 @@ const ResumeAnalyzer = () => {
 
         {loading && <Loader />}
 
-        {!loading && analysis && (
-          <ResumeAnalysis analysis={analysis} />
-        )}
+        {!loading &&
+          analysis &&
+          (analysis.document.type === "resume" ? (
+            <ResumeAnalysis analysis={analysis} />
+          ) : (
+            <InvalidDocument analysis={analysis} />
+          ))}
       </div>
     </div>
   );
