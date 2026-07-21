@@ -14,6 +14,25 @@ import {
 } from "react-icons/fa";
 
 import ProjectFeedback from "./ProjectFeedback";
+import EmptyState from "./EmptyState";
+
+const priorityColor = {
+  High: "red",
+  Medium: "amber",
+  Low: "green",
+};
+
+const priorityBorderColor = {
+  High: "border-red-500",
+  Medium: "border-amber-500",
+  Low: "border-green-500",
+}
+
+const bgColor = {
+  High: "bg-red-50",
+  Medium: "bg-amber-50",
+  Low: "bg-green-50",
+}
 
 const ResumeAnalysis = ({ analysis }) => {
   return (
@@ -55,103 +74,133 @@ const ResumeAnalysis = ({ analysis }) => {
       <AnalysisCard title="Professional Summary" icon={<FaFileAlt />}>
         <p className="leading-8 text-slate-700">{analysis.summary}</p>
       </AnalysisCard>
+
       <div className="grid gap-6 md:grid-cols-2">
-        <AnalysisCard title="Strengths" icon={<FaCheckCircle />}>
-          <div className="space-y-4">
-            {analysis.strengths.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-200 p-4"
-              >
-                <h3 className="font-semibold">{item.title}</h3>
+        {analysis.strengths && analysis.strengths.length > 0 ? (
+          <AnalysisCard title="Strengths" icon={<FaCheckCircle />}>
+            <div className="space-y-4">
+              {analysis.strengths.map((item, index) => (
+                <div
+                  key={index}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <h3 className="font-semibold">{item.title}</h3>
 
-                <p className="mt-2 text-slate-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </AnalysisCard>
+                  <p className="mt-2 text-slate-600">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </AnalysisCard>
+        ) : (
+          <EmptyState message="No strengths identified." />
+        )}
 
-        <AnalysisCard title="Weaknesses" icon={<FaExclamationTriangle />}>
-          <div className="space-y-4">
-            {analysis.weaknesses.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-200 p-4"
-              >
-                <h3 className="font-semibold">{item.title}</h3>
+        {analysis.weaknesses && analysis.weaknesses.length > 0 ? (
+          <AnalysisCard title="Weaknesses" icon={<FaExclamationTriangle />}>
+            <div className="space-y-4">
+              {analysis.weaknesses.map((item, index) => (
+                <div
+                  key={index}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <h3 className="font-semibold">{item.title}</h3>
 
-                <p className="mt-2 text-slate-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </AnalysisCard>
+                  <p className="mt-2 text-slate-600">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </AnalysisCard>
+        ) : (
+          <EmptyState message="No weaknesses identified." />
+        )}
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <AnalysisCard title="Missing Skills" icon={<FaClipboardList />}>
-          <div className="space-y-4">
-            {analysis.missingSkills.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-200 p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold">{item.skill}</h3>
+        {analysis.missingSkills && analysis.missingSkills.length > 0 ? (
+          <AnalysisCard title="Missing Skills" icon={<FaClipboardList />}>
+            <div className="space-y-4">
+              {analysis.missingSkills.map((item, index) => (
+                <div
+                  key={index}
+                  className={`rounded-xl ${bgColor[item.importance]} border ${priorityBorderColor[item.importance]} p-4`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold">{item.skill}</h3>
 
-                  <Badge color="red">{item.importance}</Badge>
+                    <Badge color={priorityColor[item.importance]}>
+                      {item.importance}
+                    </Badge>
+                  </div>
+
+                  <p className="mt-2 text-slate-600">{item.reason}</p>
                 </div>
+              ))}
+            </div>
+          </AnalysisCard>
+        ) : (
+          <EmptyState message="No missing skills identified." />
+        )}
 
-                <p className="mt-2 text-slate-600">{item.reason}</p>
-              </div>
-            ))}
-          </div>
-        </AnalysisCard>
+        {analysis.writingSuggestions &&
+        analysis.writingSuggestions.length > 0 ? (
+          <AnalysisCard title="Writing Suggestions" icon={<FaPenNib />}>
+            <div className="space-y-4">
+              {analysis.writingSuggestions.map((item, index) => (
+                <div
+                  key={index}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <h3 className="font-semibold">{item.section}</h3>
 
-        <AnalysisCard title="Writing Suggestions" icon={<FaPenNib />}>
-          <div className="space-y-4">
-            {analysis.writingSuggestions.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-200 p-4"
-              >
-                <h3 className="font-semibold">{item.section}</h3>
+                  <p className="mt-2">
+                    <strong>Issue:</strong> {item.issue}
+                  </p>
 
-                <p className="mt-2">
-                  <strong>Issue:</strong> {item.issue}
-                </p>
-
-                <p className="mt-2 text-slate-600">
-                  <strong>Suggestion:</strong> {item.suggestion}
-                </p>
-              </div>
-            ))}
-          </div>
-        </AnalysisCard>
+                  <p className="mt-2 text-slate-600">
+                    <strong>Suggestion:</strong> {item.suggestion}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </AnalysisCard>
+        ) : (
+          <EmptyState message="No writing suggestions available." />
+        )}
       </div>
 
       <div className="mt-8">
-        <ProjectFeedback projects={analysis.projectFeedback} />
+        {analysis.projectFeedback && analysis.projectFeedback.length > 0 ? (
+          <ProjectFeedback projects={analysis.projectFeedback} />
+        ) : (
+          <EmptyState message="No project feedback available." />
+        )}
       </div>
 
       <div className="mt-8">
-        <AnalysisCard title="Action Plan" icon={<FaRocket />}>
-          <div className="space-y-4">
-            {analysis.actionPlan.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-200 p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold">{item.action}</h3>
+        {analysis.actionPlan && analysis.actionPlan.length > 0 ? (
+          <AnalysisCard title="Action Plan" icon={<FaRocket />}>
+            <div className="space-y-4">
+              {analysis.actionPlan.map((item, index) => (
+                <div
+                  key={index}
+                  className={`rounded-xl ${bgColor[item.priority]}  border border-slate-200 p-4`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold">{item.action}</h3>
 
-                  <Badge color="indigo">{item.priority}</Badge>
+                    <Badge color={priorityColor[item.priority]}>
+                      {item.priority}
+                    </Badge>
+                  </div>
+
+                  <p className="mt-2 text-slate-600">{item.reason}</p>
                 </div>
-
-                <p className="mt-2 text-slate-600">{item.reason}</p>
-              </div>
-            ))}
-          </div>
-        </AnalysisCard>
+              ))}
+            </div>
+          </AnalysisCard>
+        ) : (
+          <EmptyState message="No action plan available." />
+        )}
       </div>
 
       <AnalysisCard
