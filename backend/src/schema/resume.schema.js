@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 export const ResumeAnalysisSchema = z.object({
+  document: z.object({
+    type: z.enum(["resume", "invalid"]),
+    title: z.string(),
+    message: z.string(),
+  }),
   ats: z.object({
     score: z.number().min(0).max(100),
     rating: z.enum(["Excellent", "Very Good", "Good", "Average", "Poor"]),

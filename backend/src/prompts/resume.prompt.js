@@ -35,6 +35,35 @@ Writing Suggestions Rules:
 - Always provide at least one writing suggestion.
 - Do not invent issues that do not exist.
 
+
+Document Classification Rules:
+
+- First determine whether the uploaded PDF is a professional resume.
+- Populate the "document" object.
+
+If it is a resume:
+- document.type = "resume"
+- document.title = "Resume"
+- document.message = ""
+
+If it is NOT a resume:
+- document.type = "invalid"
+- document.title = a short description of the uploaded document (for example: "Project Approval Letter", "Marksheet", "Bank Statement", "Invoice", etc.)
+- document.message = explain in one or two sentences why this document cannot be analyzed as a resume.
+
+
+If document.type is "invalid":
+
+- Do not fabricate ATS analysis.
+- Set ats.score = 0.
+- Set ats.rating = "Poor".
+- Set interviewReadiness.score = 0.
+- Leave strengths, weaknesses, missingSkills, writingSuggestions and projectFeedback as empty arrays.
+- Provide a helpful summary explaining what document was uploaded.
+- Provide an actionPlan describing how to create or upload a proper resume.
+- Provide overallFeedback explaining that ATS analysis requires a professional resume.
+
+
 Resume:
 
 ${resumeText}
